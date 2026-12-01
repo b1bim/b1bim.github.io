@@ -1,0 +1,14 @@
+{{ define "main" }}
+<ul>
+    {{ range .Data.Terms.Alphabetical }}
+        <li id="{{ .Term | urlize }}">
+            <b>{{ .Page.LinkTitle }}</b>
+        </li>
+        {{ range .Pages }}
+            {{ .Date.Format "2006-01-02" }} &raquo; <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <br>
+        {{ end }}
+        <br>
+    {{ end }}
+</ul>
+{{ end }}

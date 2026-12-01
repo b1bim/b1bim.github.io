@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ if eq .Section "posts" }}
+<div class="page-subtitle">
+    {{ partial "tag-links.html" . }}
+</div>
+{{ end }}
+
+{{ .Content }}
+{{ end }}

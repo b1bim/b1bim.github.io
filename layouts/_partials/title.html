@@ -1,0 +1,7 @@
+{{- $title := "" -}}
+{{- if eq .Kind "404" -}}
+    {{- $title = "404 - Page not found" -}}
+{{- else if or (eq .Kind "page") (eq .Kind "section") (eq .Kind "term") -}}
+    {{- $title = .Title -}}
+{{- end -}}
+{{- return $title -}}

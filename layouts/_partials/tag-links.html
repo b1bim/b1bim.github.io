@@ -1,0 +1,7 @@
+{{- with .Params.tags -}}
+<b>[</b>
+{{- range $i, $tag := . }}{{ if $i }},{{ end }}
+    <a href="{{ "tags/" | absURL }}#{{ $tag | urlize }}" title="{{ $tag }}">{{ $tag }}</a>
+{{- end }}
+<b>]</b>
+{{- end -}}

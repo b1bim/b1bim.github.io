@@ -1,0 +1,34 @@
+baseURL = "https://b1bim.github.io/"
+locale = "ko"
+title = "b1bim"
+
+[params]
+  author = "b1bim"
+  subtitle = "The life of a orninary person"
+  footerOnlyHomepage = true
+  footerURL = "https://github.com/b1bim"
+  footerText = "흔적"
+  profilePicture = "assets/profile.png"
+  favicon = "assets/favicon.ico"
+
+  [[params.navbar]]
+    name = "About"
+    link = "about/"
+  [[params.navbar]]
+    name = "Resume"
+    absoluteLink = "https://rahulbothra.com/cv.pdf"
+
+[frontmatter]
+  date = [":filename", ":default"]
+
+[permalinks]
+  posts = "/:year-:month-:day-:slug/"
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  codeFences = false

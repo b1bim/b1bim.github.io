@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Writing Posts in HTML
 subtitle: This post explains how you can write posts using HTML.
 tags: [guide, html]

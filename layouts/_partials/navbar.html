@@ -1,0 +1,15 @@
+<div class="navbar">
+    <a class="site-title" href="{{ "/" | absURL }}">{{ site.Title }}</a>
+
+    <ul class="pull-right">
+        {{- $last := sub (len site.Params.navbar) 1 }}
+        {{- range $i, $x := site.Params.navbar }}
+        <li class="pull-left">
+            <a href="{{ with $x.absoluteLink }}{{ . }}{{ else }}{{ $x.link | absURL }}{{ end }}">{{ $x.name }}</a>
+            {{ if lt $i $last }}/{{ end }}
+        </li>
+        {{- end }}
+    </ul>
+
+    <hr>
+</div>

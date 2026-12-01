@@ -1,6 +1,7 @@
 # [b1bim.github.io](https://b1bim.github.io)
 
 - [Home](https://b1bim.github.io/)
+  - [Books](https://b1bim.github.io/books/)
   - [About](https://b1bim.github.io/about/)
   - [Tags](https://b1bim.github.io/tags/)
   - Posts

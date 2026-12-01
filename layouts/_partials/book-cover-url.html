@@ -1,0 +1,19 @@
+{{- $url := "" }}
+{{- $img := "" }}
+{{- with .Params.cover }}
+    {{- if or (hasPrefix . "http://") (hasPrefix . "https://") }}
+        {{- $url = . }}
+    {{- else }}
+        {{- with $.Resources.Get . }}{{ $img = . }}{{ else }}{{ $url = . | relURL }}{{ end }}
+    {{- end }}
+{{- else }}
+    {{- with .Resources.GetMatch "cover.*" }}{{ $img = . }}{{ end }}
+{{- end }}
+{{- with $img }}
+    {{- if in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType }}
+        {{- $url = (.Fill "456x675 Center").RelPermalink }}
+    {{- else }}
+        {{- $url = .RelPermalink }}
+    {{- end }}
+{{- end }}
+{{- return $url -}}

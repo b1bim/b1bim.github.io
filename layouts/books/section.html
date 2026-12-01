@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{ if .Parent.IsHome }}
+    {{- $books := .Sections }}
+    {{- $sorted := slice }}
+    {{- range site.Params.bookCategories }}
+        {{- $name := .name }}
+        {{- with where $books "Params.category" .key }}
+        {{- $sorted = $sorted | append . }}
+        <h2 class="shelf-title">{{ $name }}</h2>
+        <div class="shelf">
+            {{- range . }}{{ partial "book-card.html" . }}{{ end }}
+        </div>
+        {{- end }}
+    {{- end }}
+    {{- with complement $sorted $books }}
+        <h2 class="shelf-title">미분류</h2>
+        <div class="shelf">
+            {{- range . }}{{ partial "book-card.html" . }}{{ end }}
+        </div>
+    {{- end }}
+    {{- if not $books }}
+        <div class="no-post">아직 꽂힌 책이 없어요.</div>
+    {{- end }}
+{{ else }}
+    <div class="page-subtitle">
+        <a href="{{ .Parent.RelPermalink }}">◀ Books</a>
+        {{ with partial "book-category.html" . }} · {{ . }}{{ end }}
+        {{ with .Params.author }} · {{ . }}{{ end }}
+    </div>
+
+    {{ with partial "book-cover-url.html" . }}
+    <img class="book-page-cover" src="{{ . }}" alt="{{ $.Title }}">
+    {{ end }}
+
+    {{ partial "toc.html" . }}
+
+    {{ .Content }}
+
+    {{- with partial "chapters.html" . }}
+    <h2>Chapters</h2>
+    <ol class="chapter-list">
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.subtitle }} <span class="chapter-subtitle">{{ . }}</span>{{ end }}</li>
+        {{- end }}
+    </ol>
+    {{- end }}
+{{ end }}
+{{ end }}

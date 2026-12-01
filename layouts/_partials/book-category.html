@@ -1,0 +1,5 @@
+{{- $name := "" }}
+{{- range site.Params.bookCategories }}
+    {{- if eq .key $.Params.category }}{{ $name = .name }}{{ end }}
+{{- end }}
+{{- return $name -}}

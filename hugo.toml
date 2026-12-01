@@ -12,11 +12,21 @@ title = "b1bim"
   favicon = "assets/favicon.ico"
 
   [[params.navbar]]
+    name = "Books"
+    link = "books/"
+  [[params.navbar]]
     name = "About"
     link = "about/"
   [[params.navbar]]
     name = "Resume"
     absoluteLink = "https://rahulbothra.com/cv.pdf"
+
+  [[params.bookCategories]]
+    key = "dev"
+    name = "개발"
+  [[params.bookCategories]]
+    key = "etc"
+    name = "개발 외"
 
 [frontmatter]
   date = [":filename", ":default"]

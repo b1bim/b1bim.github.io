@@ -16,7 +16,8 @@
 
     <meta name="description" content="{{ $desc }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-    <link rel="stylesheet" href="{{ "css/main.css" | absURL }}">
+    {{- $css := resources.Get "css/main.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
     <link rel="icon" type="image/ico" href="{{ $favicon }}">
     <link rel="shortcut-icon" type="image/ico" href="{{ $favicon }}">
 

@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $book := .Parent }}
+{{- $chapters := partial "chapters.html" $book }}
+{{- $index := 0 }}
+{{- range $i, $c := $chapters }}{{ if eq $c $ }}{{ $index = $i }}{{ end }}{{ end }}
+{{- $last := sub (len $chapters) 1 }}
+
+<div class="page-subtitle">
+    <a href="{{ $book.RelPermalink }}">◀ {{ $book.Title }}</a>
+    · CH {{ add $index 1 }}/{{ len $chapters }}
+</div>
+
+{{ partial "toc.html" . }}
+
+{{ .Content }}
+
+<div class="chapter-nav">
+    {{- if gt $index 0 }}
+        {{- with index $chapters (sub $index 1) }}
+        <a class="prev" href="{{ .RelPermalink }}">◀ {{ .Title }}</a>
+        {{- end }}
+    {{- end }}
+    {{- if lt $index $last }}
+        {{- with index $chapters (add $index 1) }}
+        <a class="next" href="{{ .RelPermalink }}">{{ .Title }} ▶</a>
+        {{- end }}
+    {{- end }}
+</div>
+{{ end }}

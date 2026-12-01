@@ -1,0 +1,8 @@
+{{- $show := eq .Section "books" }}
+{{- with .Params.toc }}{{ $show = . }}{{ end }}
+{{- if and $show (gt (len .Fragments.Headings) 0) (findRE "<li>" .TableOfContents 2 | len | lt 1) }}
+<div class="toc">
+    <div class="toc-title">MENU</div>
+    {{ .TableOfContents }}
+</div>
+{{- end }}

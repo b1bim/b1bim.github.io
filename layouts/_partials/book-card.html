@@ -1,0 +1,15 @@
+{{- $count := len (partial "chapters.html" .) }}
+<a class="book" href="{{ .RelPermalink }}">
+    <div class="book-cover">
+        {{- with partial "book-cover-url.html" . }}
+        <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+        {{- else }}
+        <div class="book-cover-blank"><span>{{ .Title }}</span></div>
+        {{- end }}
+    </div>
+    <div class="book-title">{{ .Title }}</div>
+    <div class="book-meta">
+        {{- with .Params.author }}{{ . }} · {{ end }}
+        {{- if eq $count 0 }}single page{{ else if eq $count 1 }}1 chapter{{ else }}{{ $count }} chapters{{ end -}}
+    </div>
+</a>

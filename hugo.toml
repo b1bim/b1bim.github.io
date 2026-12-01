@@ -19,7 +19,7 @@ title = "b1bim"
     link = "about/"
   [[params.navbar]]
     name = "Resume"
-    absoluteLink = "https://rahulbothra.com/cv.pdf"
+    note = "준비중"
 
   [[params.bookCategories]]
     key = "dev"

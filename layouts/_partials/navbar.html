@@ -5,7 +5,11 @@
         {{- $last := sub (len site.Params.navbar) 1 }}
         {{- range $i, $x := site.Params.navbar }}
         <li class="pull-left">
+            {{- if or $x.absoluteLink $x.link }}
             <a href="{{ with $x.absoluteLink }}{{ . }}{{ else }}{{ $x.link | absURL }}{{ end }}">{{ $x.name }}</a>
+            {{- else }}
+            <span class="disabled" title="{{ $x.note }}">{{ $x.name }}{{ with $x.note }} <small>{{ . }}</small>{{ end }}</span>
+            {{- end }}
             {{ if lt $i $last }}/{{ end }}
         </li>
         {{- end }}

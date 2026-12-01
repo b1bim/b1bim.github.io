@@ -140,6 +140,23 @@ code {
 .navbar li a:active {
     transform: translate(3px, 3px);
 }
+.navbar li .disabled {
+    display: inline-block;
+    padding: 0 10px;
+    color: var(--silver);
+    background-color: var(--dark);
+    cursor: not-allowed;
+    box-shadow:
+        0 -3px 0 0 var(--slate),
+        0 3px 0 0 var(--slate),
+        -3px 0 0 0 var(--slate),
+        3px 0 0 0 var(--slate);
+}
+.navbar li .disabled small {
+    font-family: var(--font-title);
+    font-size: 12px;
+    color: var(--orange);
+}
 .navbar .site-title {
     display: inline-block;
     font-family: var(--font-title);
